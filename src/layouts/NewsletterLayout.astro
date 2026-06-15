@@ -1,14 +1,13 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 
 interface Props {
 	title?: string;
 	description?: string;
 }
 
-const { title = 'Newsletter', description = 'The latest news, curated for you.' } = Astro.props;
+const { title = SITE_TITLE, description = SITE_DESCRIPTION } = Astro.props;
 ---
 
 <!doctype html>
@@ -16,48 +15,13 @@ const { title = 'Newsletter', description = 'The latest news, curated for you.' 
 	<head>
 		<BaseHead title={title} description={description} />
 	</head>
-	<body>
-		<Header />
-		<div class="newsletter-wrapper">
-			<div class="newsletter-container">
-				<slot />
-			</div>
-		</div>
-		<Footer />
+	<body
+		class="bg-[var(--outer-bg)] bg-none min-h-screen flex justify-center items-center p-5 font-sans text-[var(--text-color)]"
+	>
+		<main
+			class="bg-[var(--bg-color)] w-full max-w-[650px] p-6 border-2 border-[var(--grid-border)] shadow-[0_0_20px_rgba(77,18,122,0.3)]"
+		>
+			<slot />
+		</main>
 	</body>
 </html>
-
-<style>
-	:root {
-		--bg-color: #0b0c10;
-		--grid-border: #4d127a;
-		--neon-blue: #00f0ff;
-		--neon-pink: #ff007f;
-		--neon-yellow: #fcee0a;
-		--text-color: #ffffff;
-		--text-muted: #adadb8;
-		--outer-bg: #1a1a24;
-	}
-
-	:global(body) {
-		background-color: var(--outer-bg);
-		color: var(--text-color);
-		font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-	}
-
-	.newsletter-wrapper {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		padding: 40px 20px;
-	}
-
-	.newsletter-container {
-		background-color: var(--bg-color);
-		width: 100%;
-		max-width: 650px;
-		padding: 25px;
-		border: 2px solid var(--grid-border);
-		box-shadow: 0 0 20px rgba(77, 18, 122, 0.3);
-	}
-</style>

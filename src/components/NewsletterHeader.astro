@@ -14,45 +14,18 @@ const {
 } = Astro.props;
 ---
 
-<header>
-	<div class="main-title">{title}</div>
-	<div class="subtitle-badge">{subtitle}</div>
-	<div class="issue-date">Issue {issueNumber} &mdash; {dateString}</div>
+<header class="text-center mb-5">
+	<h1
+		class="text-[2.5rem] font-black text-[var(--neon-blue)] uppercase tracking-wider leading-none text-shadow-blue"
+	>
+		{title}
+	</h1>
+	<div
+		class="inline-block mt-1.5 px-5 py-1 border-2 border-[var(--grid-border)] ring-2 ring-[var(--grid-border)] ring-offset-2 ring-offset-[var(--bg-color)] text-lg font-bold uppercase tracking-[0.2em] text-[var(--neon-pink)]"
+	>
+		{subtitle}
+	</div>
+	<div class="mt-2.5 text-sm font-bold tracking-wide text-[var(--neon-yellow)]">
+		Issue {issueNumber} &middot; {dateString}
+	</div>
 </header>
-
-<style>
-	header {
-		text-align: center;
-		margin-bottom: 20px;
-	}
-
-	.main-title {
-		font-size: 2.5rem;
-		font-weight: 900;
-		color: var(--neon-blue);
-		text-transform: uppercase;
-		letter-spacing: 2px;
-		text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
-		line-height: 1.1;
-	}
-
-	.subtitle-badge {
-		display: inline-block;
-		border: 2px solid var(--grid-border);
-		padding: 4px 20px;
-		margin-top: 5px;
-		color: var(--neon-pink);
-		font-weight: bold;
-		letter-spacing: 3px;
-		text-transform: uppercase;
-		font-size: 1.1rem;
-	}
-
-	.issue-date {
-		margin-top: 10px;
-		font-size: 0.85rem;
-		color: var(--neon-yellow);
-		font-weight: bold;
-		letter-spacing: 1px;
-	}
-</style>
