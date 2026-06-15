@@ -1,0 +1,90 @@
+---
+interface Props {
+	bgImage: string;
+	newsTitle?: string;
+	newsItems: string[];
+}
+
+const { bgImage, newsTitle = 'Top News', newsItems } = Astro.props;
+---
+
+<div class="hero-section" style={`background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url(${bgImage})`}>
+	<div class="top-news-overlay">
+		<h3>{newsTitle}</h3>
+		<ul>
+			{newsItems.map((item) => <li>{item}</li>)}
+		</ul>
+	</div>
+</div>
+
+<style>
+	.hero-section {
+		position: relative;
+		border: 2px solid var(--grid-border);
+		height: 300px;
+		background-size: cover;
+		background-position: center;
+		margin-bottom: 15px;
+	}
+
+	.top-news-overlay {
+		position: absolute;
+		bottom: 15px;
+		right: 15px;
+		background-color: rgba(11, 12, 16, 0.85);
+		border: 2px solid var(--neon-blue);
+		padding: 12px;
+		width: 220px;
+		backdrop-filter: blur(5px);
+		transition: all 0.3s ease;
+	}
+
+	.top-news-overlay:hover {
+		box-shadow: 0 0 15px var(--neon-blue);
+		transform: translateY(-2px);
+	}
+
+	.top-news-overlay h3 {
+		color: var(--neon-blue);
+		font-size: 0.9rem;
+		text-transform: uppercase;
+		margin-bottom: 6px;
+		letter-spacing: 1px;
+	}
+
+	.top-news-overlay ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	.top-news-overlay li {
+		color: #ffffff;
+		font-size: 0.75rem;
+		font-weight: bold;
+		text-transform: uppercase;
+		margin-bottom: 4px;
+		display: flex;
+		align-items: center;
+	}
+
+	.top-news-overlay li::before {
+		content: "•";
+		color: var(--neon-blue);
+		margin-right: 6px;
+	}
+
+	@media (max-width: 550px) {
+		.hero-section {
+			height: auto;
+			min-height: 200px;
+		}
+
+		.top-news-overlay {
+			position: relative;
+			bottom: auto;
+			right: auto;
+			width: 100%;
+		}
+	}
+</style>

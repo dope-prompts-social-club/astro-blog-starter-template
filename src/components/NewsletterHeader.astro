@@ -1,0 +1,58 @@
+---
+interface Props {
+	issueNumber: string;
+	dateString: string;
+	title?: string;
+	subtitle?: string;
+}
+
+const {
+	issueNumber,
+	dateString,
+	title = 'Dope Prompts',
+	subtitle = 'Social Club',
+} = Astro.props;
+---
+
+<header>
+	<div class="main-title">{title}</div>
+	<div class="subtitle-badge">{subtitle}</div>
+	<div class="issue-date">Issue {issueNumber} &mdash; {dateString}</div>
+</header>
+
+<style>
+	header {
+		text-align: center;
+		margin-bottom: 20px;
+	}
+
+	.main-title {
+		font-size: 2.5rem;
+		font-weight: 900;
+		color: var(--neon-blue);
+		text-transform: uppercase;
+		letter-spacing: 2px;
+		text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+		line-height: 1.1;
+	}
+
+	.subtitle-badge {
+		display: inline-block;
+		border: 2px solid var(--grid-border);
+		padding: 4px 20px;
+		margin-top: 5px;
+		color: var(--neon-pink);
+		font-weight: bold;
+		letter-spacing: 3px;
+		text-transform: uppercase;
+		font-size: 1.1rem;
+	}
+
+	.issue-date {
+		margin-top: 10px;
+		font-size: 0.85rem;
+		color: var(--neon-yellow);
+		font-weight: bold;
+		letter-spacing: 1px;
+	}
+</style>
