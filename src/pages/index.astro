@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import NewsletterLayout from '../layouts/NewsletterLayout.astro';
 import NewsletterHeader from '../components/NewsletterHeader.astro';
 import HeroFeature from '../components/HeroFeature.astro';
+import { getReadingTime } from '../utils/readingTime';
 
 // Pull live issues from the blog content collection, newest first.
 const posts = (await getCollection('blog')).sort(
@@ -50,6 +51,17 @@ const topics = [
 						<p class="text-sm leading-relaxed text-[var(--text-muted)] line-clamp-3">
 							{post.data.description}
 						</p>
+						<div class="mt-2 flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
+							<span>{getReadingTime(post.body ?? '')} min read</span>
+							{post.data.tags.map((tag) => (
+								<a
+									href={`/tags/${tag}/`}
+									class="rounded-full border border-[var(--grid-border)] px-2 py-0.5 uppercase tracking-wide text-[var(--neon-pink)] no-underline transition-colors hover:border-[var(--neon-pink)]"
+								>
+									{tag}
+								</a>
+							))}
+						</div>
 					</article>
 				))
 			}
