@@ -1,0 +1,31 @@
+---
+interface Props {
+	issueNumber: string;
+	dateString: string;
+	title?: string;
+	subtitle?: string;
+}
+
+const {
+	issueNumber,
+	dateString,
+	title = 'Dope Prompts',
+	subtitle = 'Social Club',
+} = Astro.props;
+---
+
+<header class="text-center mb-5">
+	<h1
+		class="text-[2.5rem] font-black text-[var(--neon-blue)] uppercase tracking-wider leading-none text-shadow-blue"
+	>
+		{title}
+	</h1>
+	<div
+		class="inline-block mt-1.5 px-5 py-1 border-2 border-[var(--grid-border)] ring-2 ring-[var(--grid-border)] ring-offset-2 ring-offset-[var(--bg-color)] text-lg font-bold uppercase tracking-[0.2em] text-[var(--neon-pink)]"
+	>
+		{subtitle}
+	</div>
+	<div class="mt-2.5 text-sm font-bold tracking-wide text-[var(--neon-yellow)]">
+		Issue {issueNumber} &middot; {dateString}
+	</div>
+</header>

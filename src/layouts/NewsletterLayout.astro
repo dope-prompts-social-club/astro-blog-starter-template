@@ -1,0 +1,27 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const { title = SITE_TITLE, description = SITE_DESCRIPTION } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} />
+	</head>
+	<body
+		class="bg-[var(--outer-bg)] bg-none min-h-screen flex justify-center items-center p-5 font-sans text-[var(--text-color)]"
+	>
+		<main
+			class="bg-[var(--bg-color)] w-full max-w-[650px] p-6 border-2 border-[var(--grid-border)] shadow-[0_0_20px_rgba(77,18,122,0.3)]"
+		>
+			<slot />
+		</main>
+	</body>
+</html>

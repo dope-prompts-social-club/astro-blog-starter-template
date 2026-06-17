@@ -1,0 +1,36 @@
+---
+interface Props {
+	bgImage: string;
+	newsTitle?: string;
+	newsItems: string[];
+}
+
+const { bgImage, newsTitle = 'Top News', newsItems } = Astro.props;
+---
+
+<section
+	class="relative h-[300px] mb-4 border-2 border-[var(--grid-border)] bg-cover bg-center"
+	style={`background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url(${bgImage})`}
+>
+	<!--
+		Overlay is inset from the bottom-right grid boundary so its right edge
+		lines up with the right-hand column blocks below. On narrow screens it
+		stretches full-width for readability.
+	-->
+	<div
+		class="absolute bottom-4 right-4 left-4 sm:left-auto sm:w-[220px] p-3 border-2 border-[var(--neon-blue)] bg-[rgba(11,12,16,0.85)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_15px_var(--neon-blue)]"
+	>
+		<h3 class="mb-1.5 text-sm font-bold uppercase tracking-wider text-[var(--neon-blue)]">
+			{newsTitle}
+		</h3>
+		<ul class="list-none p-0 m-0">
+			{
+				newsItems.map((item) => (
+					<li class="mb-1 flex items-center text-xs font-bold uppercase text-[var(--text-color)] before:mr-1.5 before:text-[var(--neon-blue)] before:content-['•']">
+						{item}
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>

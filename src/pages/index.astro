@@ -1,50 +1,91 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getCollection } from 'astro:content';
+import NewsletterLayout from '../layouts/NewsletterLayout.astro';
+import NewsletterHeader from '../components/NewsletterHeader.astro';
+import HeroFeature from '../components/HeroFeature.astro';
+
+// Pull live issues from the blog content collection, newest first.
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const activePosts = posts.slice(0, 2);
+
+const topics = [
+	{
+		label: 'Prompt Lab',
+		image:
+			'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=400&q=80',
+	},
+	{
+		label: 'Automation',
+		image:
+			'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80',
+	},
+];
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+<NewsletterLayout>
+	<NewsletterHeader issueNumber="01" dateString="15 JUN 2026" />
+
+	<HeroFeature
+		bgImage="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80"
+		newsTitle="Top News"
+		newsItems={['Prompt Mechanics', 'Automation Infra', 'Community Ecosystems', 'No-Code Bridges']}
+	/>
+
+	<div class="grid grid-cols-1 md:grid-cols-[1.2fr_0.8fr] gap-4 mb-4">
+		<!-- Left column: dynamic issue cards from the content collection -->
+		<div class="flex flex-col gap-4">
+			{
+				activePosts.map((post) => (
+					<article class="group border-2 border-[var(--grid-border)] p-4 bg-[rgba(255,255,255,0.01)] transition-all duration-300 hover:-translate-y-px hover:scale-[1.01] hover:border-[var(--neon-pink)] hover:shadow-[0_0_15px_rgba(255,0,127,0.4)]">
+						<h2 class="mb-2 text-lg font-bold uppercase leading-tight tracking-wide text-[var(--neon-yellow)] group-hover:text-shadow-yellow">
+							<a
+								href={`/blog/${post.id}/`}
+								class="text-[var(--neon-yellow)] no-underline"
+							>
+								{post.data.title}
+							</a>
+						</h2>
+						<p class="text-sm leading-relaxed text-[var(--text-muted)] line-clamp-3">
+							{post.data.description}
+						</p>
+					</article>
+				))
+			}
+		</div>
+
+		<!-- Right column: static topic blocks -->
+		<div class="flex flex-col gap-4">
+			{
+				topics.map((topic) => (
+					<div class="group flex flex-1 flex-col min-h-[140px] border-2 border-[var(--grid-border)] transition-all duration-300 hover:border-[var(--neon-blue)] hover:shadow-[0_0_15px_rgba(0,240,255,0.4)]">
+						<div class="border-b-2 border-[var(--grid-border)] bg-[rgba(11,12,16,0.9)] p-1.5 text-center transition-all duration-300 group-hover:border-[var(--neon-blue)]">
+							<span class="text-xs font-bold uppercase tracking-widest text-[var(--neon-blue)] group-hover:text-shadow-blue">
+								{topic.label}
+							</span>
+						</div>
+						<div
+							class="flex-grow bg-cover bg-center"
+							style={`background-image: url(${topic.image})`}
+						/>
+					</div>
+				))
+			}
+		</div>
+	</div>
+
+	<footer class="grid grid-cols-1 md:grid-cols-[1.2fr_0.8fr] gap-4 text-xs font-bold uppercase">
+		<div class="group border-2 border-[var(--grid-border)] p-2 text-center transition-all duration-300 hover:border-[var(--neon-pink)] hover:bg-[rgba(255,0,127,0.05)] hover:shadow-[0_0_12px_rgba(255,0,127,0.5)]">
+			<a
+				href="/blog"
+				class="block tracking-wider text-[var(--neon-pink)] no-underline group-hover:text-shadow-pink"
+			>
+				Read All Issues &rarr;
+			</a>
+		</div>
+		<div class="border-2 border-[var(--grid-border)] p-2 text-center tracking-wider text-[var(--neon-blue)]">
+			Page 01
+		</div>
+	</footer>
+</NewsletterLayout>
