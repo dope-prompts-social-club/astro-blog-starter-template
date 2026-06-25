@@ -21,18 +21,19 @@
 	},
 	"devDependencies": {
 		"@tailwindcss/vite": "^4.3.1",
+		"pagefind": "^1.5.2",
 		"tailwindcss": "^4.3.1",
 		"wrangler": "4.56.0"
 	},
 	"private": true,
 	"scripts": {
 		"astro": "astro",
-		"build": "astro build",
+		"build": "astro build && pagefind --site dist",
 		"cf-typegen": "wrangler types",
-		"check": "astro build && tsc && wrangler deploy --dry-run",
+		"check": "npm run build && tsc && wrangler deploy --dry-run",
 		"deploy": "wrangler deploy",
 		"dev": "astro dev",
-		"preview": "astro build && wrangler dev"
+		"preview": "npm run build && wrangler dev"
 	},
 	"type": "module"
 }
